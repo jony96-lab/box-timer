@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0e14" id="theme-color-meta" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Box Timer</title>
+  <title>Box &amp; BJJ Timer</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -75,7 +75,7 @@
       color: var(--text);
       padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
@@ -101,10 +101,16 @@
       place-items: center;
       cursor: pointer;
       font-size: 1.15rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .icon-btn.active {
+      background: #ffffff;
+      color: #0b0e14;
+      border-color: #ffffff;
     }
     .icon-btn:active { transform: scale(0.93); }
 
-    /* Centro: Reloj */
+    /* Centro: Reloj + Combos */
     .center {
       flex: 1;
       display: flex;
@@ -122,14 +128,14 @@
       padding: 6px 16px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.28);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
     .timer-display {
-      font-size: clamp(5.2rem, 25vw, 13rem);
+      font-size: clamp(4.8rem, 24vw, 12.5rem);
       font-weight: 900;
       line-height: 0.95;
       letter-spacing: -0.03em;
@@ -138,7 +144,7 @@
     }
 
     .round-info {
-      font-size: clamp(1.1rem, 4vw, 1.6rem);
+      font-size: clamp(1rem, 3.8vw, 1.5rem);
       font-weight: 700;
       color: var(--muted);
       letter-spacing: 0.06em;
@@ -151,7 +157,7 @@
       background: rgba(0, 0, 0, 0.32);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     .progress-bar {
@@ -160,6 +166,40 @@
       background: var(--accent);
       border-radius: 999px;
       transition: width 0.12s linear;
+    }
+
+    /* Tarjeta de Combos Aleatorios */
+    .combo-box {
+      margin-top: 12px;
+      width: min(100%, 500px);
+      min-height: 76px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.18s ease, opacity 0.2s ease;
+    }
+    .combo-box.hidden { display: none; }
+    .combo-box.pop { transform: scale(1.04); }
+
+    .combo-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .combo-text {
+      font-size: clamp(1.15rem, 4.5vw, 1.75rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
     }
 
     /* Controles inferiores */
@@ -174,7 +214,7 @@
     }
 
     .ctrl-btn {
-      height: 62px;
+      height: 60px;
       border-radius: var(--radius);
       border: none;
       font-size: 1rem;
@@ -231,7 +271,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .modal-header h2 { font-size: 1.2rem; }
 
@@ -239,21 +279,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 0;
+      padding: 11px 0;
       border-bottom: 1px solid rgba(255,255,255,0.08);
+      gap: 10px;
     }
     .setting-row:last-of-type { border-bottom: none; }
-    .setting-label { font-weight: 600; font-size: 0.98rem; }
-    .setting-sub { font-size: 0.78rem; color: var(--muted); }
+    .setting-label { font-weight: 600; font-size: 0.96rem; }
+    .setting-sub { font-size: 0.76rem; color: var(--muted); }
 
     .stepper {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .step-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       border: 1px solid rgba(255,255,255,0.15);
       background: var(--surface);
@@ -268,13 +310,23 @@
       text-align: center;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      font-size: 1.05rem;
+      font-size: 1rem;
+    }
+
+    .mode-select {
+      background: #1e2533;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
 
     .save-btn {
       width: 100%;
       margin-top: 16px;
-      height: 52px;
+      height: 50px;
       border-radius: 14px;
       border: none;
       background: #22c55e;
@@ -284,13 +336,15 @@
       cursor: pointer;
     }
 
-    /* Modo horizontal (ideal para apoyar el celu en el gym) */
+    /* Modo horizontal */
     @media (orientation: landscape) and (max-height: 520px) {
-      .app { padding: 10px 20px; }
-      .timer-display { font-size: clamp(5rem, 36vh, 11rem); }
-      .ctrl-btn { height: 48px; }
-      .progress-wrap { margin-top: 4px; height: 8px; }
+      .app { padding: 8px 20px; }
+      .timer-display { font-size: clamp(4.2rem, 30vh, 9rem); }
+      .ctrl-btn { height: 46px; }
+      .progress-wrap { margin-top: 2px; height: 7px; }
       .center { gap: 4px; }
+      .combo-box { margin-top: 4px; min-height: 52px; padding: 6px 14px; }
+      .combo-text { font-size: 1.2rem; }
     }
   </style>
 </head>
@@ -298,12 +352,14 @@
   <div class="app">
     <header class="topbar">
       <div class="presets" id="presets">
-        <button class="chip" data-preset="pro">Boxeo 3x1</button>
-        <button class="chip" data-preset="amateur">Kick 2x1</button>
         <button class="chip" data-preset="bolsa">Bolsa 3x0:30</button>
-        <button class="chip" data-preset="tabata">Tabata</button>
+        <button class="chip" data-preset="pro">Boxeo 3x1</button>
+        <button class="chip" data-preset="kick">Kick 2x1</button>
+        <button class="chip" data-preset="bjj5">BJJ No-Gi 5x1</button>
+        <button class="chip" data-preset="bjjpos">BJJ Posic. 3x0:30</button>
       </div>
       <div class="top-actions">
+        <button class="icon-btn" id="btn-combo-toggle" title="Combos aleatorios" aria-label="Combos">🥊</button>
         <button class="icon-btn" id="btn-mute" title="Sonido" aria-label="Silenciar">🔊</button>
         <button class="icon-btn" id="btn-settings" title="Configurar" aria-label="Configurar">⚙️</button>
       </div>
@@ -315,6 +371,11 @@
       <div class="round-info" id="round-info">ROUND 1 DE 6</div>
       <div class="progress-wrap">
         <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="combo-box hidden" id="combo-box">
+        <div class="combo-label" id="combo-label">COMBO</div>
+        <div class="combo-text" id="combo-text">—</div>
       </div>
     </main>
 
@@ -364,7 +425,7 @@
         </div>
         <div class="stepper">
           <button class="step-btn" data-key="rest" data-delta="-5">−</button>
-          <span class="step-val" id="val-rest">01:00</span>
+          <span class="step-val" id="val-rest">00:30</span>
           <button class="step-btn" data-key="rest" data-delta="5">+</button>
         </div>
       </div>
@@ -393,6 +454,31 @@
         </div>
       </div>
 
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Combos / Drills</div>
+          <div class="setting-sub">Sugerencias en pantalla</div>
+        </div>
+        <select class="mode-select" id="val-combo-mode">
+          <option value="off">Desactivado</option>
+          <option value="box">Boxeo</option>
+          <option value="kick">Kickboxing</option>
+          <option value="bjj">BJJ No-Gi Drills</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Frecuencia de Combo</div>
+          <div class="setting-sub">Cada cuántos segundos cambia</div>
+        </div>
+        <div class="stepper">
+          <button class="step-btn" data-key="comboEvery" data-delta="-2">−</button>
+          <span class="step-val" id="val-comboEvery">8s</span>
+          <button class="step-btn" data-key="comboEvery" data-delta="2">+</button>
+        </div>
+      </div>
+
       <button class="save-btn" id="btn-save-modal">Aplicar cambios</button>
     </div>
   </div>
@@ -400,10 +486,66 @@
   <script>
     // --- Presets ---
     const PRESETS = {
-      pro:     { rounds: 12, work: 180, rest: 60, prep: 10, warn: 10 },
-      amateur: { rounds: 5,  work: 120, rest: 60, prep: 10, warn: 10 },
-      bolsa:   { rounds: 6,  work: 180, rest: 30, prep: 10, warn: 10 },
-      tabata:  { rounds: 8,  work: 20,  rest: 10, prep: 5,  warn: 0  }
+      bolsa:  { rounds: 6,  work: 180, rest: 30, prep: 10, warn: 10, comboMode: 'kick', comboEvery: 8 },
+      pro:    { rounds: 12, work: 180, rest: 60, prep: 10, warn: 10, comboMode: 'box',  comboEvery: 8 },
+      kick:   { rounds: 5,  work: 120, rest: 60, prep: 10, warn: 10, comboMode: 'kick', comboEvery: 8 },
+      bjj5:   { rounds: 5,  work: 300, rest: 60, prep: 10, warn: 15, comboMode: 'off',  comboEvery: 20 },
+      bjjpos: { rounds: 6,  work: 180, rest: 30, prep: 5,  warn: 10, comboMode: 'bjj',  comboEvery: 30 }
+    };
+
+    // --- Librería de Combos y Drills ---
+    const COMBOS = {
+      box: [
+        '1 - 2 (Jab - Cross)',
+        '1 - 1 - 2',
+        '1 - 2 - 3 (Hook Izq)',
+        '1 - 2 - 3 - 2',
+        'Jab - Cross - Esquive - Cross',
+        '1 - 2 - Roll - 3 - 2',
+        'Gancho al cuerpo - Hook arriba',
+        '1 - Uppercut Der - 3 - 2',
+        '2 - 3 - 2 - Paso atrás',
+        'Jab al cuerpo - 2 arriba - 3',
+        '1 - 2 - Slip Izq - 3 - 2',
+        'Doble Jab - Cross - Hook cuerpo',
+        'Uppercut Izq - Cross - Hook Izq',
+        '¡DEFENSA Y CONTRAATAQUE!'
+      ],
+      kick: [
+        '1 - 2 - Low Kick Der',
+        '1 - 2 - 3 - Low Kick Der',
+        'Jab - Switch Kick Izq',
+        '1 - 2 - High Kick Der',
+        'Teep Izq - Cross - Hook - Low Kick',
+        'Low Kick - 2 - 3 - Low Kick',
+        '1 - 2 - Rodilla al cuerpo',
+        'Check - Cross - Hook - Low Kick',
+        '1 - 2 - 3 - Body Kick Der',
+        'Jab - Cross - Gancho cuerpo - Low Kick',
+        'Teep - Finta - High Kick',
+        '1 - 2 - Clinch + 2 Rodillas',
+        '2 - 3 - Low Kick - Paso atrás',
+        '¡PATADA Y SALIDA LATERAL!'
+      ],
+      bjj: [
+        'Buscar Underhook / Control de cabeza',
+        'Pase de guardia (Torreando / Knee Cut)',
+        'Trabajar desde media guardia',
+        'Buscar toma de espalda',
+        'Intento de derribo (Single / Double Leg)',
+        'Defensa de guillotina / Front Headlock',
+        'Raspe (Sweep) desde guardia abierta',
+        'Control de muñecas (2 contra 1)',
+        'Escape de montada / 100 kilos',
+        'Transición a Kimuras / Arm Drag',
+        '¡SUBIR EL RITMO — SCRAMBLE!'
+      ]
+    };
+
+    const COMBO_LABELS = {
+      box: 'COMBO BOXEO',
+      kick: 'COMBO KICKBOXING',
+      bjj: 'OBJETIVO NO-GI'
     };
 
     const THEME_COLORS = {
@@ -412,8 +554,10 @@
     };
 
     // --- Estado ---
-    let config = JSON.parse(localStorage.getItem('boxTimerConfig')) || { ...PRESETS.bolsa };
-    let activePreset = localStorage.getItem('boxTimerPreset') || 'bolsa';
+    const saved = JSON.parse(localStorage.getItem('boxTimerConfigV2'));
+    let config = saved ? { ...PRESETS.bolsa, ...saved } : { ...PRESETS.bolsa };
+    let activePreset = localStorage.getItem('boxTimerPresetV2') || 'bolsa';
+    if (activePreset !== 'custom' && !PRESETS[activePreset]) activePreset = 'bolsa';
     let muted = false;
 
     let phase = 'idle'; // idle | prep | work | rest | done
@@ -426,6 +570,8 @@
     let lastSecondCue = -1;
     let warnPlayed = false;
     let wakeLock = null;
+    let comboElapsedMs = 0;
+    let lastComboText = '';
 
     // --- DOM ---
     const body = document.body;
@@ -434,13 +580,17 @@
     const timerDisplay = document.getElementById('timer-display');
     const roundInfo = document.getElementById('round-info');
     const progressBar = document.getElementById('progress-bar');
+    const comboBox = document.getElementById('combo-box');
+    const comboLabel = document.getElementById('combo-label');
+    const comboText = document.getElementById('combo-text');
     const btnToggle = document.getElementById('btn-toggle');
     const btnReset = document.getElementById('btn-reset');
     const btnSkip = document.getElementById('btn-skip');
     const btnMute = document.getElementById('btn-mute');
+    const btnComboToggle = document.getElementById('btn-combo-toggle');
     const modal = document.getElementById('modal');
 
-    // --- Audio (Web Audio API sin archivos externos) ---
+    // --- Audio (Web Audio API) ---
     let audioCtx = null;
 
     function initAudio() {
@@ -456,7 +606,6 @@
       const now = audioCtx.currentTime;
       for (let i = 0; i < strikes; i++) {
         const start = now + i * 0.24;
-        // Armónicos metálicos de campana de ring
         const freqs = [587, 880, 1175, 1660, 2350];
         freqs.forEach((f, idx) => {
           const osc = audioCtx.createOscillator();
@@ -478,7 +627,6 @@
     function playClapper() {
       if (muted || !audioCtx) return;
       const now = audioCtx.currentTime;
-      // 3 golpes secos (aviso de últimos 10 segundos)
       for (let i = 0; i < 3; i++) {
         const t = now + i * 0.14;
         const osc = audioCtx.createOscillator();
@@ -495,14 +643,14 @@
       }
     }
 
-    function playBeep(freq = 820, dur = 0.1) {
+    function playBeep(freq = 820, dur = 0.1, vol = 0.24) {
       if (muted || !audioCtx) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.24, now);
+      gain.gain.setValueAtTime(vol, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -514,7 +662,7 @@
       if (navigator.vibrate) navigator.vibrate(pattern);
     }
 
-    // --- Wake Lock (mantener pantalla encendida) ---
+    // --- Wake Lock ---
     async function requestWakeLock() {
       try {
         if ('wakeLock' in navigator && !wakeLock) {
@@ -534,6 +682,34 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && running) requestWakeLock();
     });
+
+    // --- Combos ---
+    function pickNextCombo() {
+      const list = COMBOS[config.comboMode];
+      if (!list || !list.length) return;
+      let next = list[Math.floor(Math.random() * list.length)];
+      if (list.length > 1 && next === lastComboText) {
+        next = list[(list.indexOf(next) + 1) % list.length];
+      }
+      lastComboText = next;
+      comboLabel.textContent = COMBO_LABELS[config.comboMode] || 'COMBO';
+      comboText.textContent = next;
+      comboBox.classList.remove('pop');
+      void comboBox.offsetWidth;
+      comboBox.classList.add('pop');
+      setTimeout(() => comboBox.classList.remove('pop'), 220);
+      playBeep(640, 0.05, 0.1);
+    }
+
+    function updateComboVisibility() {
+      const active = config.comboMode !== 'off';
+      btnComboToggle.classList.toggle('active', active);
+      if (active && phase === 'work') {
+        comboBox.classList.remove('hidden');
+      } else {
+        comboBox.classList.add('hidden');
+      }
+    }
 
     // --- Utilidades ---
     function formatTime(totalSec) {
@@ -577,6 +753,7 @@
         roundInfo.textContent = `${config.rounds} ROUNDS COMPLETADOS`;
       }
 
+      updateComboVisibility();
       btnToggle.textContent = running ? '⏸ PAUSAR' : (phase === 'idle' || phase === 'done' ? '▶ INICIAR' : '▶ SEGUIR');
     }
 
@@ -585,6 +762,7 @@
       phase = newPhase;
       lastSecondCue = -1;
       warnPlayed = false;
+      comboElapsedMs = 0;
 
       if (newPhase === 'prep') {
         phaseTotalMs = config.prep * 1000;
@@ -594,6 +772,7 @@
         remainingMs = phaseTotalMs;
         playBell(1);
         vibrate([150, 80, 150]);
+        if (config.comboMode !== 'off') pickNextCombo();
       } else if (newPhase === 'rest') {
         phaseTotalMs = config.rest * 1000;
         remainingMs = phaseTotalMs;
@@ -634,7 +813,16 @@
 
       const sec = Math.ceil(remainingMs / 1000);
 
-      // Aviso 10 segundos en round
+      // Rotación de combos durante el round
+      if (phase === 'work' && config.comboMode !== 'off' && remainingMs > 0) {
+        comboElapsedMs += dt;
+        if (comboElapsedMs >= config.comboEvery * 1000) {
+          comboElapsedMs = 0;
+          pickNextCombo();
+        }
+      }
+
+      // Aviso final del round
       if (phase === 'work' && config.warn > 0 && !warnPlayed && sec === config.warn && config.work > config.warn) {
         warnPlayed = true;
         playClapper();
@@ -688,6 +876,11 @@
       render();
     }
 
+    function saveConfig() {
+      localStorage.setItem('boxTimerConfigV2', JSON.stringify(config));
+      localStorage.setItem('boxTimerPresetV2', activePreset);
+    }
+
     // --- Eventos UI ---
     btnToggle.addEventListener('click', toggleTimer);
     btnReset.addEventListener('click', resetTimer);
@@ -700,6 +893,20 @@
     btnMute.addEventListener('click', () => {
       muted = !muted;
       btnMute.textContent = muted ? '🔇' : '🔊';
+    });
+
+    // Botón rápido 🥊: cicla Off -> Boxeo -> Kickboxing -> BJJ -> Off
+    btnComboToggle.addEventListener('click', () => {
+      initAudio();
+      const order = ['off', 'box', 'kick', 'bjj'];
+      const nextIdx = (order.indexOf(config.comboMode) + 1) % order.length;
+      config.comboMode = order[nextIdx];
+      saveConfig();
+      if (phase === 'work' && config.comboMode !== 'off') {
+        comboElapsedMs = 0;
+        pickNextCombo();
+      }
+      updateComboVisibility();
     });
 
     // Presets
@@ -715,8 +922,7 @@
       const key = btn.dataset.preset;
       config = { ...PRESETS[key] };
       activePreset = key;
-      localStorage.setItem('boxTimerConfig', JSON.stringify(config));
-      localStorage.setItem('boxTimerPreset', activePreset);
+      saveConfig();
       updatePresetChips();
       resetTimer();
     });
@@ -730,6 +936,8 @@
       document.getElementById('val-rest').textContent = formatTime(draft.rest);
       document.getElementById('val-prep').textContent = formatTime(draft.prep);
       document.getElementById('val-warn').textContent = formatTime(draft.warn);
+      document.getElementById('val-combo-mode').value = draft.comboMode;
+      document.getElementById('val-comboEvery').textContent = `${draft.comboEvery}s`;
     }
 
     document.getElementById('btn-settings').addEventListener('click', () => {
@@ -741,13 +949,17 @@
     document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
+    document.getElementById('val-combo-mode').addEventListener('change', (e) => {
+      draft.comboMode = e.target.value;
+    });
+
     modal.addEventListener('click', (e) => {
       const btn = e.target.closest('.step-btn');
       if (!btn) return;
       const key = btn.dataset.key;
       const delta = Number(btn.dataset.delta);
       const limits = {
-        rounds: [1, 30], work: [10, 600], rest: [0, 300], prep: [0, 60], warn: [0, 60]
+        rounds: [1, 30], work: [10, 600], rest: [0, 300], prep: [0, 60], warn: [0, 60], comboEvery: [4, 60]
       };
       const [min, max] = limits[key];
       draft[key] = Math.max(min, Math.min(max, draft[key] + delta));
@@ -757,14 +969,13 @@
     document.getElementById('btn-save-modal').addEventListener('click', () => {
       config = { ...draft };
       activePreset = 'custom';
-      localStorage.setItem('boxTimerConfig', JSON.stringify(config));
-      localStorage.setItem('boxTimerPreset', activePreset);
+      saveConfig();
       updatePresetChips();
       modal.classList.remove('open');
       resetTimer();
     });
 
-    // Registrar Service Worker para modo offline e instalación PWA
+    // Registrar Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
