@@ -1,7 +1,7 @@
 {
-  "name": "Box Timer",
+  "name": "Box & BJJ Timer",
   "short_name": "Box Timer",
-  "description": "Cronómetro de rounds para boxeo, kickboxing y entrenamiento funcional.",
+  "description": "Cronómetro de rounds para boxeo, kickboxing y BJJ No-Gi.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
